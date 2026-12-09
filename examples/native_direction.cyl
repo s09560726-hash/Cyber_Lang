@@ -1,0 +1,20 @@
+// Draft syntax example for the planned native CyberLang 0.2 language.
+// This file is a language-design example, not executable in the old 0.1 prototype.
+
+module native_direction
+
+use std.io
+
+fn main() -> Int {
+    let tool = "CyberLang"
+    var version: Int = 2
+
+    print("Building " + tool)
+    version = version + 1
+
+    if version >= 3 {
+        print("Native compiler roadmap")
+    }
+
+    return 0
+}
