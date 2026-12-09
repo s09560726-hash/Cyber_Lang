@@ -1,4 +1,5 @@
 #include "cyberlang/lexer.h"
+#include "cyberlang/parser.h"
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -8,14 +9,15 @@ static void usage() {
     std::cout << "CyberLang native toolchain (early development)\n"
               << "Usage:\n"
               << "  cyc --version\n"
-              << "  cyc lex <file.cyl>\n";
+              << "  cyc lex <file.cyl>\n"
+              << "  cyc check <file.cyl>\n";
 }
 int main(int argc, char** argv) {
     if (argc == 2 && std::string(argv[1]) == "--version") {
         std::cout << "CyberLang native 0.2.0-dev\n";
         return 0;
     }
-    if (argc != 3 || std::string(argv[1]) != "lex") {
+    if (argc != 3 || (std::string(argv[1]) != "lex" && std::string(argv[1]) != "check")) {
         usage();
         return 2;
     }
@@ -36,7 +38,7 @@ int main(int argc, char** argv) {
         if (!t.text.empty()) std::cout << "  " << t.text;
         std::cout << "\n";
     }
-    for (std::size_t i = 0; i < errors.size(); ++i) {
+    if (std::string(argv[1]) == "check" && errors.empty()) {\n        cyberlang::Parser parser(tokens);\n        parser.parse();\n        const std::vector<cyberlang::Diagnostic>& parseErrors = parser.diagnostics();\n        for (std::size_t i = 0; i < parseErrors.size(); ++i) {\n            std::cerr << argv[2] << ":" << parseErrors[i].line << ":"\n                      << parseErrors[i].column << ": error: "\n                      << parseErrors[i].message << "\\n";\n        }\n        if (parseErrors.empty()) { std::cout << "Syntax OK. (Parsing only; execution is not implemented yet.)\\n"; return 0; }\n        return 1;\n    }\n    for (std::size_t i = 0; i < errors.size(); ++i) {
         std::cerr << argv[2] << ":" << errors[i].line << ":"
                   << errors[i].column << ": error: "
                   << errors[i].message << "\n";
