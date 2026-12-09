@@ -1,0 +1,18 @@
+module parser_demo
+
+use std.io
+
+fn add(a: Int, b: Int) -> Int {
+    let result: Int = a + b
+    return result
+}
+
+fn main() -> Int {
+    let total = add(10, 20)
+    if (total >= 30) {
+        print("Parser syntax is working")
+    } else {
+        print("Check the expression")
+    }
+    return 0
+}
