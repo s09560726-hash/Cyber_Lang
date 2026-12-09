@@ -1,66 +1,49 @@
 # CyberLang
 
-**CyberLang 0.1.0** is the first working interpreter for a small, extensible programming language. The project targets **Python 3.8+**, including Windows 7 systems that have a compatible Python installation.
+**CyberLang** is a general-purpose programming language project targeting a native toolchain, Windows 7 SP1 compatibility, and modern Windows.
 
-## Run on Windows
-
-1. Install Python 3.8.7 and make sure `python` works in Command Prompt.
-2. Download or clone this repository.
-3. Open Command Prompt in the repository folder.
-4. Run:
-
-```bat
-python -m cyberlang examples\hello.cyl
-```
-
-No third-party Python packages are required. You can also run `install.bat` to check the setup.
-
-## First program
-
-Create a file named `hello.cyl`:
-
-```text
-let name = "CyberLang"
-let count = (4 + 6) * 2
-print("Hello " + name)
-print(count)
-```
-
-Run it with:
-
-```bat
-python -m cyberlang hello.cyl
-```
-
-## Version 0.1 features
-
-- Variables with `let`
-- Numbers, strings and boolean literals
-- Arithmetic: `+`, `-`, `*`, `/`, `%`
-- Comparisons: `==`, `!=`, `<`, `>`, `<=`, `>=`
-- Parentheses and unary plus/minus
-- Output with `print(...)` or `show ...`
-- Comments beginning with `#`
+> Current status: the repository contains a historical Python 0.1 prototype and the initial native 0.2 design/tooling foundation. The native compiler is not yet a complete programming language implementation.
 
 ## Project direction
 
-CyberLang is intended to be a general-purpose language with optional modules for file operations, archive inspection, local networking, transfer verification and developer tooling. Console-related modules will focus on legitimate file management, diagnostics and authorized local transfers; the language will not be designed to bypass console security.
+- Native C++ compiler and runtime; Python is not required to run CyberLang programs.
+- Statically typed language with type inference, modules, functions, structs, enums and explicit error handling.
+- Bytecode-first execution through a portable CyberVM.
+- VS Code language support, formatter, package manager, debugger and language server.
+- Optional AI assistance through local and remote providers. AI is not required to compile.
+- Optional, separate SDK packages for legitimate PS5 development workflows, file inspection and authorized local transfers.
 
-## Architecture
+## Repository
 
-- `cyberlang/lexer.py` — tokenizer
-- `cyberlang/parser.py` — parser and expression tree builder
-- `cyberlang/runtime.py` — interpreter
-- `cyberlang/cli.py` — command-line interface
-- `examples/` — sample programs
+- `docs/LANGUAGE_SPEC.md`: language design baseline.
+- `docs/ARCHITECTURE.md`: compiler/runtime/tooling architecture.
+- `docs/WINDOWS7_TOOLCHAIN.md`: Windows 7 compatibility policy.
+- `native/`: first native C++ lexer/CLI foundation.
+- `vscode/cyberlang/`: syntax highlighting and snippets for `.cyl` files.
+- `cyberlang/`: historical Python 0.1 prototype; not the native compiler.
 
-## Roadmap
+## Native lexer preview
 
-1. Variables, expressions and output (0.1.0)
-2. Conditions, loops and functions
-3. Standard library and modules
-4. File, archive and local-network modules
-5. Tests, packaging and editor support
+The first native milestone can tokenize source code. It does not yet parse or execute the full language.
+
+With a compatible MinGW-w64 C++ compiler installed:
+
+```bat
+cd native
+build_mingw.bat
+cyc.exe --version
+cyc.exe lex ..\examples\native_direction.cyl
+```
+
+This build script requires `g++` on PATH. The chosen compiler distribution must be tested on Windows 7 SP1 before it can be called officially supported.
+
+## VS Code extension
+
+The initial extension contributes `.cyl` syntax highlighting, bracket handling and snippets. It does not yet include IntelliSense or diagnostics; those will be supplied by the future `cyls` language server.
+
+## Safety and scope
+
+The language is general-purpose. Console-related libraries are limited to documented development, diagnostics, file handling and authorized local networking. CyberLang will not provide functionality to bypass platform security or access controls.
 
 ## License
 
