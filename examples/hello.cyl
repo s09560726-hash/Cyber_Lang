@@ -1,0 +1,9 @@
+# First CyberLang program
+let language = "CyberLang"
+let version = 0.1
+print("Hello from " + language)
+print("Version:")
+print(version)
+
+let answer = (10 + 5) * 2
+print(answer)
